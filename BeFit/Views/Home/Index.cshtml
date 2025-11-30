@@ -1,0 +1,25 @@
+﻿@{
+    ViewData["Title"] = "Strona główna";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Witaj w BeFit!</h1>
+    <p>Wybierz moduł, którym chcesz zarządzać:</p>
+
+    <div class="d-grid gap-2 col-6 mx-auto">
+        <a asp-controller="ExerciseTypes" asp-action="Index" class="btn btn-primary btn-lg">
+            Typy Ćwiczeń
+        </a>
+
+        <a asp-controller="TrainingSessions" asp-action="Index" class="btn btn-success btn-lg">
+            Sesje Treningowe
+        </a>
+
+        <a asp-controller="ExerciseEntries" asp-action="Index" class="btn btn-info btn-lg">
+            Wpisy (Ćwiczenia)
+        </a>
+        <a asp-controller="Stats" asp-action="Index" class="btn btn-warning btn-lg">
+            📊 Zobacz Statystyki
+        </a>
+    </div>
+</div>

@@ -1,0 +1,30 @@
+﻿@model IEnumerable<BeFit.Models.ExerciseStatsViewModel>
+
+@{
+    ViewData["Title"] = "Statystyki";
+}
+
+<h1>Statystyki (Ostatnie 4 tygodnie)</h1>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.ExerciseName)</th>
+            <th>@Html.DisplayNameFor(model => model.TimesPerformed)</th>
+            <th>@Html.DisplayNameFor(model => model.TotalReps)</th>
+            <th>@Html.DisplayNameFor(model => model.MaxWeight)</th>
+            <th>@Html.DisplayNameFor(model => model.AvgWeight)</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.ExerciseName)</td>
+            <td>@item.TimesPerformed</td>
+            <td>@item.TotalReps</td>
+            <td>@item.MaxWeight kg</td>
+            <td>@Math.Round(item.AvgWeight, 2) kg</td>
+        </tr>
+}
+    </tbody>
+</table>
